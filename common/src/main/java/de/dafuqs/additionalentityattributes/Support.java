@@ -1,7 +1,6 @@
 package de.dafuqs.additionalentityattributes;
 
 import net.minecraft.core.Holder;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -24,19 +23,19 @@ public class Support {
 	}
 
 	public static double getHitboxWidth(LivingEntity entity, double original) {
-		return Mth.clamp(original * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.WIDTH) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HITBOX_SCALE) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HITBOX_WIDTH), MIN_SCALE, MAX_SCALE);
+		return Math.clamp(original * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.WIDTH) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HITBOX_SCALE) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HITBOX_WIDTH), MIN_SCALE, MAX_SCALE);
 	}
 
 	public static double getModelWidth(LivingEntity entity, double original) {
-		return Mth.clamp(original * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.WIDTH) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.MODEL_SCALE) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.MODEL_WIDTH), MIN_SCALE, MAX_SCALE);
+		return Math.clamp(original * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.WIDTH) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.MODEL_SCALE) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.MODEL_WIDTH), MIN_SCALE, MAX_SCALE);
 	}
 
 	public static double getHitboxHeight(LivingEntity entity, double original) {
-		return Mth.clamp(original * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HEIGHT) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HITBOX_SCALE) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HITBOX_HEIGHT), MIN_SCALE, MAX_SCALE);
+		return Math.clamp(original * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HEIGHT) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HITBOX_SCALE) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HITBOX_HEIGHT), MIN_SCALE, MAX_SCALE);
 	}
 
 	public static double getModelHeight(LivingEntity entity, double original) {
-		return Mth.clamp(original * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HEIGHT) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.MODEL_SCALE) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.MODEL_HEIGHT), MIN_SCALE, MAX_SCALE);
+		return Math.clamp(original * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.HEIGHT) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.MODEL_SCALE) * getScaleAttributeModifierValue(entity, AdditionalEntityAttributes.MODEL_HEIGHT), MIN_SCALE, MAX_SCALE);
 	}
 
 	public static double getScaleAttributeModifierValue(LivingEntity entity, Holder<Attribute> attribute) {
@@ -51,7 +50,7 @@ public class Support {
 			value = instance.getValue();
 		}
 
-		return Mth.clamp(value, MIN_SCALE, MAX_SCALE);
+		return Math.clamp(value, MIN_SCALE, MAX_SCALE);
 	}
 
 	public static double getMobDetectionValue(LivingEntity entity, double original) {
