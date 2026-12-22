@@ -5,6 +5,7 @@ import java.util.List;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import de.dafuqs.additionalentityattributes.AdditionalEntityAttributes;
+import net.minecraft.world.level.material.*;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
@@ -14,7 +15,6 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
-import net.minecraft.world.level.material.Fluid;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
@@ -37,9 +37,9 @@ public abstract class LivingEntityMixin {
     }
 
     @ModifyExpressionValue(method = "jumpInLiquid", at = @At(value = "CONSTANT", args = "doubleValue=0.03999999910593033D"))
-    public double additionalEntityAttributes$modifyUpwardSwimming(double original, List<Holder<Fluid>> fluidTypes) {
-        for (Holder<Fluid> fluidType : fluidTypes) {
-            if (fluidType.is(FluidTags.WATER)) {
+    public double additionalEntityAttributes$modifyUpwardSwimming(double original, List<Holder<Fluid>> fluids) {
+        for (Holder<Fluid> fluid : fluids) {
+            if (fluid.value() == Fluids.WATER) {
                 AttributeInstance waterSpeed = ((LivingEntity) (Object) this).getAttribute(AdditionalEntityAttributes.WATER_SPEED);
                 if (waterSpeed == null) {
                     return original;
