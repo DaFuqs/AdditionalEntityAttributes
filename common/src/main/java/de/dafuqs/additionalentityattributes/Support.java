@@ -5,7 +5,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 public class Support {
 
@@ -60,18 +59,14 @@ public class Support {
 		}
 
 		AttributeInstance instance = entity.getAttribute(AdditionalEntityAttributes.MOB_DETECTION_RANGE);
-		if (instance != null) {
-			for (AttributeModifier modifier : instance.getModifiers()) {
-				float amount = (float) modifier.amount();
-
-				if (modifier.operation() == AttributeModifier.Operation.ADD_VALUE)
-					original += amount;
-				else
-					original *= (amount + 1);
-			}
+		if (instance == null) {
+			return original;
 		}
 
-		return original;
+		if (instance.getBaseValue() != original) {
+			instance.setBaseValue(original);
+		}
+		return instance.getValue();
 	}
 
 }
